@@ -13,7 +13,10 @@
       "type": "cutter",
       "action": "remove",
       "args": {
-        "wantedList": ["cn"]
+        "wantedList": [
+          "cn"
+        ],
+        "onlyIPType": "ipv4"
       }
     },
     {
@@ -90,30 +93,6 @@
       "type": "text",
       "action": "add",
       "args": {
-        "name": "cn",
-        "uri": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china46.txt"
-      }
-    },
-    {
-      "type": "text",
-      "action": "add",
-      "args": {
-        "name": "cn-without-bgp",
-        "uri": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china-rir46.txt"
-      }
-    },
-    {
-      "type": "text",
-      "action": "remove",
-      "args": {
-        "name": "cn-without-bgp",
-        "uri": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china46.txt"
-      }
-    },
-    {
-      "type": "text",
-      "action": "add",
-      "args": {
         "name": "tor",
         "uri": "https://check.torproject.org/torbulkexitlist"
       }
@@ -148,7 +127,10 @@
       "args": {
         "name": "google",
         "uri": "https://www.gstatic.com/ipranges/goog.json",
-        "jsonPath": ["prefixes.#.ipv4Prefix", "prefixes.#.ipv6Prefix"]
+        "jsonPath": [
+          "prefixes.#.ipv4Prefix",
+          "prefixes.#.ipv6Prefix"
+        ]
       }
     },
     {
@@ -157,7 +139,10 @@
       "args": {
         "name": "google",
         "uri": "https://www.gstatic.com/ipranges/cloud.json",
-        "jsonPath": ["prefixes.#.ipv4Prefix", "prefixes.#.ipv6Prefix"]
+        "jsonPath": [
+          "prefixes.#.ipv4Prefix",
+          "prefixes.#.ipv6Prefix"
+        ]
       }
     },
     {
@@ -166,7 +151,10 @@
       "args": {
         "name": "fastly",
         "uri": "https://api.fastly.com/public-ip-list",
-        "jsonPath": ["addresses", "ipv6_addresses"]
+        "jsonPath": [
+          "addresses",
+          "ipv6_addresses"
+        ]
       }
     },
     {
@@ -254,6 +242,38 @@
             "AS139190",
             "AS139070"
           ],
+          "apple-glo": [
+            "AS216183",
+            "AS138575",
+            "AS1036",
+            "AS1042",
+            "AS6185",
+            "AS714",
+            "AS139901",
+            "AS150711",
+            "AS136716",
+            "AS396918",
+            "AS396959",
+            "AS206368"
+          ],
+          "apple-cn": [
+            "AS63707"
+          ],
+          "apple": [
+            "AS216183",
+            "AS138575",
+            "AS1036",
+            "AS1042",
+            "AS6185",
+            "AS714",
+            "AS139901",
+            "AS150711",
+            "AS136716",
+            "AS396918",
+            "AS396959",
+            "AS206368",
+            "AS63707"
+          ],
           "netflix": ["AS55095", "AS40027", "AS394406", "AS2906"],
           "telegram": ["AS62041", "AS62014", "AS59930", "AS44907", "AS211157"],
           "twitter": ["AS63179", "AS54888", "AS35995", "AS13414"]
@@ -288,7 +308,6 @@
         "sourceMMDBURI": "./output/GeoLite2-Country.mmdb",
         "overwriteList": [
           "cn",
-          "cn-without-bgp",
           "cloudflare",
           "cloudfront",
           "facebook",
@@ -301,6 +320,10 @@
           "private"
         ]
       }
+    },
+    {
+      "type": "text",
+      "action": "output"
     }
   ]
 }
